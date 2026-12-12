@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ livre.titre }}</h2>
+
+<p>Auteur : {{ livre.auteur }}</p>
+
+<p>Date de publication :
+    {{ livre.date_publication|date:"d/m/Y" }}
+</p>
+
+{% if livre.disponible %}
+
+    <p>Statut : Disponible</p>
+
+    <a href="{% url 'livres:emprunter_livre' livre.id %}">
+        Emprunter
+    </a>
+
+{% else %}
+
+    <p>Statut : Indisponible</p>
+
+{% endif %}
+
+<a href="{% url 'livres:update_livre' livre.id %}">
+    Modifier
+</a>
+
+{% endblock %}

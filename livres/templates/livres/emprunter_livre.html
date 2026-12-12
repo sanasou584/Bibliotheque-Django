@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Emprunter : {{ livre.titre }}</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Confirmer l'emprunt
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bibliothèque{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>Gestion de bibliothèque</h1>
+
+        <nav>
+            <a href="{% url 'livres:liste_livres' %}">
+                Livres disponibles
+            </a>
+
+            <a href="{% url 'livres:ajouter_livre' %}">
+                Ajouter un livre
+            </a>
+
+            <a href="{% url 'livres:livres_non_disponibles' %}">
+                Livres indisponibles
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>
